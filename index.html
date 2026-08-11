@@ -396,8 +396,21 @@
     });
   </script>
 
+<script src="/scalyai-chat-widget.js" defer></script>
+<scalyai-chat-widget title-text="ScalyAI Support" status-text="Online"></scalyai-chat-widget>
+
+<!-- Backend anbinden -->
 <script>
-(function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="6AE7UlSpzxGRMwdvj4NLf";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+  const w = document.querySelector('scalyai-chat-widget');
+  w.addEventListener('message', async (e) => {
+    if (e.detail.from !== 'user') return;
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: e.detail.text })
+    }).then(r => r.json());
+    w.addMessage('bot', res.reply);
+  });
 </script>
 
 </body>
